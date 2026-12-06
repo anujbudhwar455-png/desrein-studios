@@ -1,0 +1,9 @@
+.venv-shots/
+__pycache__/
+*.pyc
+site-release/
+screens/
+shots.py
+FACTS.md
+*.zip
+.DS_Store

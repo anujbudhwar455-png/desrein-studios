@@ -1,0 +1,87 @@
+# Build and deploy the Desrein Studios site to GitHub Pages.
+# Domain-ready: if a custom domain is set in Settings → Pages (or a CNAME
+# file is present), SITE_URL and BASE_PATH switch to the apex automatically.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve site URL
+        id: url
+        run: |
+          set -euo pipefail
+          # A CNAME file in the repo, if present, wins (https://example.com, BASE_PATH=/).
+          # Otherwise use the values from configure-pages, which already become
+          # the custom domain and "/" once a domain is added in Settings → Pages.
+          # (GitHub Actions publishing does not create or require a CNAME file.)
+          if [ -f CNAME ]; then
+            domain="$(head -n1 CNAME | tr -d '[:space:]')"
+            site_url="https://${domain}"
+            base_path="/"
+          else
+            site_url="${{ steps.pages.outputs.base_url }}"
+            base_path="${{ steps.pages.outputs.base_path }}"
+          fi
+          site_url="${site_url%/}"
+          if [ -z "${base_path}" ]; then
+            base_path="/"
+          fi
+          case "${base_path}" in
+            */) ;;
+            *) base_path="${base_path}/" ;;
+          esac
+          echo "SITE_URL=${site_url}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${base_path}" >> "$GITHUB_ENV"
+          echo "SITE_URL=${site_url}"
+          echo "BASE_PATH=${base_path}"
+
+      - name: Build
+        working-directory: src
+        run: python3 build.py
+        env:
+          SITE_URL: ${{ env.SITE_URL }}
+          BASE_PATH: ${{ env.BASE_PATH }}
+          OUT: ${{ github.workspace }}/site-release
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-release
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
