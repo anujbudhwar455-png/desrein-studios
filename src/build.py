@@ -53,6 +53,8 @@ def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head
 <meta name="author" content="Anuj Budhwar">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{P}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{P}assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{P}site.webmanifest">
