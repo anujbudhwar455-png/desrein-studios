@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Static site generator for Desrein Studios. Usage: SITE_URL=https://example.com python3 build.py"""
-import os, shutil, html, re, datetime
+import os, shutil, html, re, datetime, json as _json
 from content import *
 
 def _norm_base(p):
@@ -18,6 +18,7 @@ OUT = os.path.normpath(OUT)
 SRC = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
 TODAY = datetime.date.today().isoformat()
+INDEXNOW_KEY = "cb0123ea52a239e7309889529e638e27"
 
 def ico(name):
     p = {
@@ -131,6 +132,8 @@ def book_card(s, P, rail=False):
 <div class="go"><a class="btn sm" href="{v["url"]}" rel="noopener" aria-label="{e(name)} on Amazon (opens Amazon)">View on Amazon ↗</a></div></div></article>'''
 
 # ============ HOME ============
+SAMEAS = [LINKS["linkedin"], LINKS["spotify"], LINKS["instagram"], "https://www.amazon.com/stores/author/B0GR9YK4CC", LINKS["orcid"], LINKS["github"]]
+
 def home():
     P = ""
     feats = [a for a in APPS if a["id"] in ("clincalc", "sagahearth", "shadowheist")]
@@ -145,7 +148,7 @@ def home():
  <div class="hero-grid">
   <div>
    <span class="eyebrow">Independent studio · Jaipur, India</span>
-   <h1>Apps, games, stories and music, from one <em>studio.</em></h1>
+   <h1><em>Desrein Studios</em>: apps, games, stories and music.</h1>
    <p class="lead">Desrein Studios is the independent brand of Anuj Budhwar. The studio designs clinical and utility apps, builds games, publishes dark fantasy, and releases original music.</p>
    <div class="btn-row"><a class="btn primary" href="apps/">Explore the work</a><a class="btn" href="about/">About the studio</a></div>
   </div>
@@ -185,8 +188,24 @@ def home():
  <p class="lead">A registered pharmacist and Pharm.D intern at NIMS Hospital, Jaipur, and the founder of Desrein Studios.</p>
  <div class="btn-row"><a class="btn primary" href="anuj-budhwar/">About Anuj Budhwar</a><a class="btn" href="about/">About the studio</a><a class="btn" href="contact/">Contact</a></div>
 </div></div></section>'''
-    ld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"Desrein Studios","url":"{SITE_URL}/","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"founder":{{"@type":"Person","@id":"{SITE_URL}/anuj-budhwar/#person","name":"Anuj Budhwar","url":"{SITE_URL}/anuj-budhwar/"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}"]}},{{"@type":"Person","@id":"{SITE_URL}/anuj-budhwar/#person","name":"Anuj Budhwar","jobTitle":"Founder","worksFor":{{"@type":"Organization","name":"Desrein Studios","url":"{SITE_URL}/"}},"url":"{SITE_URL}/anuj-budhwar/","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}","{LINKS["orcid"]}"]}},{{"@type":"WebSite","name":"Desrein Studios","url":"{SITE_URL}/"}}]}}</script>'''
-    write("index.html", page("index", "Desrein Studios",
+    ld = {"@context": "https://schema.org", "@graph": [
+      {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "Desrein Studios", "alternateName": "Desrein",
+       "url": SITE_URL + "/", "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/logo.png", "width": 512, "height": 512},
+       "image": SITE_URL + "/assets/img/logo.png", "email": EMAIL,
+       "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN"},
+       "founder": {"@id": SITE_URL + "/anuj-budhwar/#person"},
+       "sameAs": SAMEAS},
+      {"@type": "Person", "@id": SITE_URL + "/anuj-budhwar/#person", "name": "Anuj Budhwar",
+       "jobTitle": "Pharm.D, App Developer and Author",
+       "worksFor": {"@id": SITE_URL + "/#organization"},
+       "url": SITE_URL + "/anuj-budhwar/", "image": SITE_URL + "/assets/img/anuj-budhwar.jpg", "email": EMAIL,
+       "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN"},
+       "sameAs": SAMEAS},
+      {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "Desrein Studios", "alternateName": "Desrein",
+       "url": SITE_URL + "/", "publisher": {"@id": SITE_URL + "/#organization"}, "inLanguage": "en"},
+    ]}
+    ld = '<script type="application/ld+json">%s</script>' % _json.dumps(ld, ensure_ascii=False)
+    write("index.html", page("index", "Desrein Studios — Apps, Games, Books & Music by Anuj Budhwar",
         "Desrein Studios is the independent brand of Anuj Budhwar, based in Jaipur, India. The studio builds clinical and utility apps, games, dark fantasy books and original music.", body, 0, og_img=PROFILE_OG, jsonld=ld))
 
 def track_card(t, P):
@@ -383,7 +402,7 @@ def about():
 
 <section><div class="wrap"><div class="cta {rv()}"><h2>Work with the <em>studio.</em></h2><p class="lead">Testing access, publishing enquiries, research correspondence or collaboration can be sent through the contact page.</p>
 <div class="btn-row"><a class="btn primary" href="{P}contact/">Contact</a><a class="btn" href="{P}apps/">See the products</a></div></div></div></section>'''
-    write("about/index.html", page("about", "About Desrein Studios", "Desrein Studios is the independent brand of Anuj Budhwar, a registered pharmacist and Pharm.D intern in Jaipur: apps, games, dark fantasy books and music.", body, 1))
+    write("about/index.html", page("about", "About", "Desrein Studios is the independent brand of Anuj Budhwar, a registered pharmacist and Pharm.D intern in Jaipur: apps, games, dark fantasy books and music.", body, 1))
 
 
 # ============ ANUJ BUDHWAR (profile) ============
@@ -411,7 +430,7 @@ def profile():
     import json as _json
     P = "../"
     url = SITE_URL + "/anuj-budhwar/"
-    same = [LINKS["linkedin"], LINKS["instagram"], LINKS["spotify"], AMAZON_AUTHOR, LINKS["github"], LINKS["orcid"]]
+    same = list(SAMEAS)
     series_ids = ["eternal-bloodline", "void-sovereign-saga", "blade-emperor-forgotten-heir", "revenant-knight"]
     ser = [next(x for x in SERIES if x["id"] == i) for i in series_ids]
     labels = {"void-sovereign-saga": "Void Sovereign\u2019s Forgotten Son"}
@@ -502,11 +521,11 @@ def profile():
          "mainEntity": {"@id": url + "#person"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": SITE_URL + "/" + HEADSHOT, "width": 800, "height": 800, "caption": "Anuj Budhwar"}},
         {"@type": "Person", "@id": url + "#person", "name": "Anuj Budhwar", "alternateName": "anujbudhwar",
-         "jobTitle": ["Founder of Desrein Studios", "Pharm.D Intern", "Android App Developer", "Author", "Music Artist"],
+         "jobTitle": "Pharm.D, App Developer and Author",
          "description": "Registered pharmacist, Pharm.D (Post Baccalaureate) intern and founder of Desrein Studios; Android app developer, author of dark cultivation and progression fantasy, and music artist.",
          "image": {"@type": "ImageObject", "url": SITE_URL + "/" + HEADSHOT, "contentUrl": SITE_URL + "/" + HEADSHOT, "width": 800, "height": 800, "caption": "Anuj Budhwar"},
          "url": url,
-         "worksFor": {"@type": "Organization", "name": "Desrein Studios", "url": SITE_URL + "/"},
+         "worksFor": {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "Desrein Studios", "url": SITE_URL + "/"},
          "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN"},
          "knowsAbout": ["Clinical pharmacy", "Pharmacovigilance", "Pharmacoepidemiology", "Drug utilization", "Android app development", "Dark fantasy writing", "Music"],
          "sameAs": same},
@@ -582,6 +601,8 @@ def static_files():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">%s</urlset>\n' % urls)
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL)
     write("site.webmanifest", '{"name":"Desrein Studios","short_name":"Desrein","start_url":".","display":"browser","background_color":"#05050b","theme_color":"#05050b","icons":[{"src":"assets/img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/img/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
+    # IndexNow key (public by design; served at the site root)
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
     write(".nojekyll", "")
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
 
