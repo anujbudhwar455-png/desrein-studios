@@ -50,6 +50,8 @@ jobs:
             base_path="${{ steps.pages.outputs.base_path }}"
           fi
           site_url="${site_url%/}"
+          # Pages reports http:// until "Enforce HTTPS" is on; canonical, sitemap and robots must be https.
+          site_url="https://${site_url#http://}"
           if [ -z "${base_path}" ]; then
             base_path="/"
           fi
