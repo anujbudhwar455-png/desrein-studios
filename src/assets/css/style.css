@@ -277,3 +277,11 @@ ul.shipped span{color:var(--muted);font-size:14.5px}
 .lab-strip .app-top img,.lab-strip .tile{width:48px;height:48px;border-radius:12px}
 .lab-strip h3{font-size:20px}
 .lab-strip p{font-size:15px}
+
+/* profile headshot + faq */
+.portrait.headshot img{aspect-ratio:1/1;object-position:center}
+.faq{max-width:860px;display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:14px;padding:4px 20px;background:rgba(8,8,18,.45)}
+.faq-item summary{cursor:pointer;padding:14px 0}
+.faq-item summary h3{display:inline;font-size:19px;margin:0}
+.faq-item p{margin:0 0 16px;color:#cfd3ea;line-height:1.7}
