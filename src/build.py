@@ -33,14 +33,14 @@ def ico(name):
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % p
 
 NAV = [("Home", "", "index"), ("Apps & Games", "apps/", "apps"), ("Books", "books/", "books"), ("Music", "music/", "music"),
-       ("Research", "research/", "research"), ("About", "about/", "about"), ("Contact", "contact/", "contact")]
+       ("Research", "research/", "research"), ("About", "about/", "about"), ("Anuj Budhwar", "anuj-budhwar/", "anuj-budhwar"), ("Contact", "contact/", "contact")]
 
-def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head="", jsonld=""):
+def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head="", jsonld="", exact_title=False, og_type="website"):
     P = "../" * depth
     path = "" if key == "index" else key + "/"
     canon = SITE_URL + "/" + path
     nav = "".join('<li><a href="%s%s"%s>%s</a></li>' % (P, href, ' aria-current="page"' if k == key else "", lbl) for lbl, href, k in NAV)
-    full_title = title if key == "index" else title + " · Desrein Studios"
+    full_title = title if (key == "index" or exact_title) else title + " · Desrein Studios"
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -56,7 +56,7 @@ def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head
 <link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{P}site.webmanifest">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Desrein Studios">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -179,11 +179,11 @@ def home():
 
 <section><div class="wrap"><div class="cta {rv()}">
  <span class="eyebrow">The studio</span>
- <h2>Founded and run by <em>Anuj Budhwar.</em></h2>
+ <h2>Founded and run by <em><a href="anuj-budhwar/">Anuj Budhwar</a>.</em></h2>
  <p class="lead">A registered pharmacist and Pharm.D intern at NIMS Hospital, Jaipur, and the founder of Desrein Studios.</p>
- <div class="btn-row"><a class="btn primary" href="about/">About the studio</a><a class="btn" href="contact/">Contact</a></div>
+ <div class="btn-row"><a class="btn primary" href="anuj-budhwar/">About Anuj Budhwar</a><a class="btn" href="about/">About the studio</a><a class="btn" href="contact/">Contact</a></div>
 </div></div></section>'''
-    ld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"Desrein Studios","url":"{SITE_URL}/","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"founder":{{"@id":"{SITE_URL}/about/#founder"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}"]}},{{"@type":"Person","@id":"{SITE_URL}/about/#founder","name":"Anuj Budhwar","jobTitle":"Founder","url":"{SITE_URL}/about/#founder","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}","{LINKS["orcid"]}"]}},{{"@type":"WebSite","name":"Desrein Studios","url":"{SITE_URL}/"}}]}}</script>'''
+    ld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","name":"Desrein Studios","url":"{SITE_URL}/","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"founder":{{"@type":"Person","@id":"{SITE_URL}/anuj-budhwar/#person","name":"Anuj Budhwar","url":"{SITE_URL}/anuj-budhwar/"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}"]}},{{"@type":"Person","@id":"{SITE_URL}/anuj-budhwar/#person","name":"Anuj Budhwar","jobTitle":"Founder","worksFor":{{"@type":"Organization","name":"Desrein Studios","url":"{SITE_URL}/"}},"url":"{SITE_URL}/anuj-budhwar/","email":"{EMAIL}","address":{{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"}},"sameAs":["{LINKS["linkedin"]}","{LINKS["github"]}","{LINKS["instagram"]}","{LINKS["spotify"]}","{LINKS["orcid"]}"]}},{{"@type":"WebSite","name":"Desrein Studios","url":"{SITE_URL}/"}}]}}</script>'''
     write("index.html", page("index", "Desrein Studios",
         "Desrein Studios is the independent brand of Anuj Budhwar, based in Jaipur, India. The studio builds clinical and utility apps, games, dark fantasy books and original music.", body, 0, jsonld=ld))
 
@@ -358,7 +358,7 @@ def about():
     <source type="image/webp" srcset="{P}assets/img/founder.webp">
     <img src="{P}assets/img/founder.jpg" alt="Anuj Budhwar, founder of Desrein Studios, in side profile" width="800" height="1000">
    </picture>
-   <figcaption>Anuj Budhwar, founder.</figcaption>
+   <figcaption>Anuj Budhwar, founder. <a href="{P}anuj-budhwar/">Profile →</a></figcaption>
   </figure>
   <div class="prose founder-bio">
 <p>Anuj Budhwar is a registered pharmacist, a Pharm.D (Post Baccalaureate) intern, and the founder of Desrein Studios. He is based in Jaipur, Rajasthan, and is originally from Rohtak, Haryana.</p>
@@ -382,6 +382,110 @@ def about():
 <section><div class="wrap"><div class="cta {rv()}"><h2>Work with the <em>studio.</em></h2><p class="lead">Testing access, publishing enquiries, research correspondence or collaboration can be sent through the contact page.</p>
 <div class="btn-row"><a class="btn primary" href="{P}contact/">Contact</a><a class="btn" href="{P}apps/">See the products</a></div></div></div></section>'''
     write("about/index.html", page("about", "About Desrein Studios", "Desrein Studios is the independent brand of Anuj Budhwar, a registered pharmacist and Pharm.D intern in Jaipur: apps, games, dark fantasy books and music.", body, 1))
+
+
+# ============ ANUJ BUDHWAR (profile) ============
+AMAZON_AUTHOR = "https://www.amazon.com/stores/Anuj-Budhwar/author/B0GR9YK4CC"
+
+def profile():
+    import json as _json
+    P = "../"
+    url = SITE_URL + "/anuj-budhwar/"
+    same = [LINKS["linkedin"], LINKS["github"], LINKS["instagram"], LINKS["spotify"], AMAZON_AUTHOR, LINKS["orcid"]]
+    series_ids = ["eternal-bloodline", "void-sovereign-saga", "blade-emperor-forgotten-heir", "revenant-knight"]
+    ser = [next(x for x in SERIES if x["id"] == i) for i in series_ids]
+    labels = {"void-sovereign-saga": "The Void Sovereign\u2019s Forgotten Son"}
+    rail = "".join(book_card(dict(x, name=labels.get(x["id"], x["name"])), P, True) for x in ser)
+    tr = "".join(track_card(t, P) for t in TRACKS if t["title"] in ("AGAR MAIN BAAT KARUN", "DON'T DISAPPEAR", "NAKHRE", "POISON", "ETERNAL"))
+    apps_list = [
+        ("ClinCalc: Pharmacy &amp; Med Study", "apps/#clincalc", "Clinical calculators, a pharmacy toolkit and an offline drug interaction checker. Closed testing."),
+        ("Sagahearth", "apps/#sagahearth", "An Android novel-writing studio for planning, drafting and exporting books. Closed testing."),
+        ("Shadow Heist", "apps/#shadowheist", "A stealth heist game built with Godot. Closed testing."),
+        ("PDF Merger and PicScale", "apps/#pdfmerger", "On-device PDF and media utilities. Closed testing."),
+    ]
+    ship = "".join('<li><a href="%s%s"><strong>%s</strong><span>%s</span></a></li>' % (P, h, n, e(d)) for n, h, d in apps_list)
+    body = f'''
+<div class="page-hero"><div class="wrap">
+ <span class="eyebrow">Founder \u00b7 Developer \u00b7 Author \u00b7 Music artist</span>
+ <h1>Anuj <em>Budhwar</em></h1>
+ <p class="lead">Anuj Budhwar is a registered pharmacist and Pharm.D (Post Baccalaureate) intern in Jaipur, India, and the founder of Desrein Studios. He builds Android apps and games, writes dark cultivation and progression fantasy for Kindle, and releases Hindi-English music.</p>
+</div></div>
+
+<section class="founder" id="person" style="padding-top:40px"><div class="wrap">
+ <div class="founder-grid">
+  <figure class="portrait {rv()}">
+   <picture>
+    <source type="image/webp" srcset="{P}assets/img/founder.webp">
+    <img src="{P}assets/img/founder.jpg" alt="Anuj Budhwar, founder of Desrein Studios" width="800" height="1000">
+   </picture>
+   <figcaption>Anuj Budhwar</figcaption>
+  </figure>
+  <div class="prose founder-bio">
+   <h2 style="margin-top:0">Who is <em>Anuj Budhwar?</em></h2>
+   <p>Anuj Budhwar is based in Jaipur, Rajasthan, and is originally from Rohtak, Haryana. He earned a Bachelor of Pharmacy from Baba Mastnath University, Rohtak (2019\u20132023) and is registered with the Haryana State Pharmacy Council. Since June 2026 he has been a clinical pharmacy intern at NIMS Hospital, Jaipur, on a Pharm.D (Post Baccalaureate) programme, with completion expected in May 2027.</p>
+   <p>Alongside clinical training, he runs <a href="{P}">Desrein Studios</a>, his independent studio for apps, games, books and music. He works across product design, clinical and domain specification, AI-assisted development, testing and Google Play releases.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow">Pharmacy &amp; research</span><h2>Clinical pharmacy and <em>research.</em></h2></div><a class="btn" href="{P}research/">Research \u2192</a></div>
+ <div class="prose" style="margin:0">
+  <p>During his hospital rotations in the Medical Intensive Care Unit, Oncology, and Obstetrics and Gynaecology, his work included medication therapy review, drug utilization evaluation, adverse drug reaction monitoring and dosing verification. His research interests include pharmacovigilance, pharmacoepidemiology, drug utilization, pharmacoeconomics, sepsis, chronic kidney disease and diabetes. He is the lead author of a scoping review on artificial intelligence in pharmacovigilance, currently in preparation.</p>
+ </div>
+ <div class="btn-row" style="margin-top:20px"><a class="btn" href="{LINKS["orcid"]}" rel="noopener me">ORCID 0009-0000-3639-3326 \u2197</a></div>
+
+ <div class="sec-head" style="margin-top:80px"><div><span class="eyebrow">Apps &amp; games</span><h2>Android apps and <em>games.</em></h2></div><a class="btn" href="{P}apps/">All products \u2192</a></div>
+ <p class="prose" style="margin:0 0 24px">Anuj builds Android apps for pharmacy and medical students and for everyday use, along with games. His titles are currently in Google Play closed testing.</p>
+ <ul class="shipped {rv()}">{ship}</ul>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow">Books</span><h2>Author of dark fantasy on <em>Kindle.</em></h2></div><a class="btn" href="{P}books/">All series \u2192</a></div>
+ <p class="prose" style="margin:0 0 24px">Anuj writes dark cultivation and progression fantasy for Kindle and Kindle Unlimited, with {TOTAL_BOOKS} books listed. His series include The Eternal Bloodline, The Void Sovereign\u2019s Forgotten Son, Blade Emperor\u2019s Forgotten Heir and The Revenant Knight. He also publishes under the pen name Nyxar Black.</p>
+ <div class="rail">{rail}</div>
+ <div class="btn-row" style="margin-top:24px"><a class="btn primary" href="{AMAZON_AUTHOR}" rel="noopener me">Amazon author page \u2197</a></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow">Music</span><h2>Music <em>artist.</em></h2></div><a class="btn" href="{P}music/">All singles \u2192</a></div>
+ <p class="prose" style="margin:0 0 24px">As a music artist, Anuj releases Hindi-English fusion, modern Indian pop and R&amp;B with dark, atmospheric production. {len(TRACKS)} singles are on Spotify, including \u201cAgar Main Baat Karun\u201d and \u201cDon\u2019t Disappear\u201d.</p>
+ <div class="tracks five">{tr}</div>
+ <div class="btn-row" style="margin-top:24px"><a class="btn primary" href="{LINKS["spotify"]}" rel="noopener me">Spotify artist page \u2197</a></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow">Elsewhere</span><h2>Find Anuj Budhwar <em>online.</em></h2></div></div>
+ <ul class="linklist" style="max-width:760px">
+  <li><a href="{LINKS["linkedin"]}" rel="noopener me"><span>LinkedIn</span><small>DrAnujBudhwar \u2197</small></a></li>
+  <li><a href="{LINKS["instagram"]}" rel="noopener me"><span>Instagram</span><small>@dranujbudhwar \u2197</small></a></li>
+  <li><a href="{LINKS["spotify"]}" rel="noopener me"><span>Spotify</span><small>music \u2197</small></a></li>
+  <li><a href="{AMAZON_AUTHOR}" rel="noopener me"><span>Amazon</span><small>author page \u2197</small></a></li>
+  <li><a href="{LINKS["github"]}" rel="noopener me"><span>GitHub</span><small>anujbudhwar455-png \u2197</small></a></li>
+  <li><a href="{LINKS["orcid"]}" rel="noopener me"><span>ORCID</span><small>research \u2197</small></a></li>
+ </ul>
+</div></section>
+
+<section><div class="wrap"><div class="cta {rv()}"><h2>Get in <em>touch.</em></h2><p class="lead">For collaborations, tester access, publishing or research correspondence, use the contact page.</p>
+<div class="btn-row"><a class="btn primary" href="{P}contact/">Contact</a><a class="btn" href="{P}about/">About Desrein Studios</a></div></div></div></section>'''
+    ld = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "ProfilePage", "@id": url + "#profilepage", "url": url, "name": "Anuj Budhwar", "mainEntity": {"@id": url + "#person"}},
+        {"@type": "Person", "@id": url + "#person", "name": "Anuj Budhwar",
+         "jobTitle": ["Founder of Desrein Studios", "Pharm.D Intern", "Android App Developer", "Author", "Music Artist"],
+         "description": "Registered pharmacist, Pharm.D (Post Baccalaureate) intern and founder of Desrein Studios; Android app developer, author of dark fantasy and music artist.",
+         "image": SITE_URL + "/assets/img/founder.jpg", "url": url,
+         "worksFor": {"@type": "Organization", "name": "Desrein Studios", "url": SITE_URL + "/"},
+         "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN"},
+         "knowsAbout": ["Clinical pharmacy", "Pharmacovigilance", "Pharmacoepidemiology", "Drug utilization", "Android app development"],
+         "sameAs": same},
+      ]}
+    ldtag = '<script type="application/ld+json">%s</script>' % _json.dumps(ld, ensure_ascii=False)
+    write("anuj-budhwar/index.html", page("anuj-budhwar", "Anuj Budhwar \u2013 Pharm.D, App Developer, Author & Music Artist",
+        "Anuj Budhwar, Pharm.D intern and founder of Desrein Studios: Android apps such as ClinCalc, dark fantasy books on Kindle, and Hindi-English music on Spotify.",
+        body, 1, jsonld=ldtag, exact_title=True, og_type="profile"))
+
 
 # ============ CONTACT ============
 def contact():
@@ -433,7 +537,7 @@ def static_files():
     # assets
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
     shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico"))
-    pages = ["", "apps/", "books/", "music/", "research/", "about/", "contact/"]
+    pages = ["", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
     urls = "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE_URL, p, TODAY) for p in pages)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % urls)
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL)
@@ -444,5 +548,5 @@ def static_files():
 if __name__ == "__main__":
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    static_files(); home(); apps(); books(); music(); research(); about(); contact(); notfound()
+    static_files(); home(); apps(); books(); music(); research(); about(); profile(); contact(); notfound()
     print("built ->", OUT, "site url:", SITE_URL, "base:", BASE_PATH)
