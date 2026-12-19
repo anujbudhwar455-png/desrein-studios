@@ -163,7 +163,7 @@ def home():
   <div class="card"><img src="milo/assets/milo-mobile-app.webp" alt="MILO mobile app design preview — Home Chat, Live Remote, Task Queue" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">Mobile app v2.1.1 included</h3><p>Home Chat, Live Remote, Task Queue and Take Over Laptop in adaptive Sharp 1080p — pinch zoom, black-area touchpad, portrait/landscape. Same email on phone and laptop, no QR, no same Wi-Fi. App design preview; coming to Play Store.</p></div>
   <div class="card"><img src="milo/assets/milo-laptop.jpg" alt="MILO running on a Windows laptop — real screenshot" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">₹1,499 one-time · no monthly fee</h3><p>Launch price (regular ₹2,499). Personal access key for your email + one laptop, free mobile app, guided 2-minute setup. You bring your own AI key. Asks before spending, deleting or touching secret folders.</p></div>
  </div>
- <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="milo/pay/">Get MILO — ₹1,499</a><a class="btn" href="milo/">See every feature in depth</a><a class="btn" href="milo/#mobile">Mobile app</a><a class="btn" href="milo/#setup">Guided setup</a></div>
+ <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="milo/pay/">Get MILO — ₹1,499</a><a class="btn" href="milo/">See every feature in depth</a><a class="btn" href="downloads/MILO-2.1.1.zip" download>⬇ Android app v2.1.1</a><a class="btn" href="milo/#mobile">Mobile app</a><a class="btn" href="milo/#setup">Guided setup</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -598,7 +598,7 @@ def notfound():
 def static_files():
     # assets
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
-    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico")); [shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True) for d in ("milo", "privacy") if os.path.isdir(os.path.join(SRC, d))]
+    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico")); [shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True) for d in ("milo", "privacy", "downloads") if os.path.isdir(os.path.join(SRC, d))]
     pages = ["", "milo/", "milo/pay/", "privacy/", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
     def sm_entry(p):
         img = ""
