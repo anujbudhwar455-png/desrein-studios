@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy MILO — ₹1,499 UPI | Desrein Studios</title><meta name="description" content="Pay once by UPI, confirm with your UPI reference, and receive your personal MILO access key."><link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap">
+<nav><a class="logo" href="../../">DESREIN <span>STUDIOS</span></a><div class="navlinks"><a href="../../">Home</a><a href="../">MILO</a><a href="../#mobile">Mobile app</a><a href="../../privacy/">Privacy</a></div></nav>
+<section style="padding-top:26px"><span class="badge">SECURE ORDER · UPI</span>
+<h1 style="font-size:clamp(34px,5vw,54px)">Get MILO for <em>₹1,499</em></h1>
+<p class="sub">One-time payment · Regular price <s>₹2,499</s> · No monthly fee · Personal access key for your email + one laptop · Free mobile app included</p></section>
+
+<div class="split" style="align-items:start">
+<div class="panel">
+<h2 style="text-align:left">1. Pay by UPI</h2>
+<p class="note">Your Order ID:</p><div class="order" id="orderId">Generating…</div>
+<img class="qr" src="../assets/upi-qr.png" alt="UPI QR code for Anuj Budhwar — budhwar830-1@okhdfcbank">
+<p style="text-align:center"><b>Anuj Budhwar</b><br><span class="note">UPI ID: <span id="upiId">budhwar830-1@okhdfcbank</span></span></p>
+<div class="btnrow" style="justify-content:center">
+<a class="cta" id="payBtn" href="#">Pay ₹1,499 in UPI app</a>
+<button class="cta2" id="copyUpi" type="button">Copy UPI ID</button></div>
+<p class="small">On your phone, “Pay in UPI app” opens Google Pay / PhonePe / Paytm with ₹1,499 and your Order ID filled in. If you scan the QR instead, enter <b>₹1,499</b> and put your Order ID in the payment note. Check the name shows <b>Anuj Budhwar</b> before paying.</p>
+<div class="warn">Pay only ₹1,499 to the UPI ID above. Never share your UPI PIN or OTP with anyone — we will never ask for them.</div>
+</div>
+
+<div class="panel">
+<h2 style="text-align:left">2. Confirm your payment</h2>
+<p class="note">After paying, fill this in. We verify the money in our account using your UPI reference, then email your access key + download.</p>
+<form id="confirmForm">
+<label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="Full name">
+<label for="email">Email you will sign in to MILO with</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="utr">UPI reference / UTR / transaction ID</label><input id="utr" required placeholder="From your payment success screen">
+<label for="payer">Name shown on the payment (if different)</label><input id="payer" placeholder="Payer name">
+<p class="small">Next, your email app opens with everything filled in. <b>Attach your payment screenshot</b> before sending — email links cannot attach it automatically.</p>
+<button class="cta" type="submit" style="width:100%">Email payment confirmation</button>
+<button class="cta2" id="copyDetails" type="button" style="width:100%;margin-left:0">Copy confirmation details</button>
+<p class="small" id="msg" role="status"></p>
+</form></div></div>
+
+<section><h2>What happens next?</h2><div class="steps">
+<div class="step"><b>We verify</b>We match ₹1,499 + your UPI reference + Order ID against the payment received. Screenshots alone do not confirm payment.</div>
+<div class="step"><b>Your key is made</b>We create a signed access key for your sign-in email. It will not work for a friend’s email or a second laptop.</div>
+<div class="step"><b>You receive MILO</b>We email your key, laptop download, mobile app link and setup guide to your sign-in email.</div>
+<div class="step"><b>2-minute setup</b>Guided setup: key → your AI key → voice → phone → permissions. Then say “Hey Milo”.</div>
+</div>
+<p class="note" style="text-align:center;margin-top:22px">Paid but no reply? Email <a href="mailto:desreinstudios@gmail.com">desreinstudios@gmail.com</a> with your Order ID and UPI reference. Changed laptop later? Email us and we will move your key.</p></section>
+<footer>MILO by Desrein Studios · desreinstudios.online · <a href="mailto:desreinstudios@gmail.com">desreinstudios@gmail.com</a><br>One-time payment · Windows laptop + free Android companion app · Your key is made for your email and one laptop</footer>
+<script>
+const UPI="budhwar830-1@okhdfcbank", AMOUNT="1499";
+let order=localStorage.getItem("miloOrderId");
+if(!order){order="MILO-"+new Date().toISOString().slice(0,10).replaceAll("-","")+"-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("miloOrderId",order);}
+document.getElementById("orderId").textContent=order;
+const note=encodeURIComponent("MILO "+order);
+document.getElementById("payBtn").href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=${encodeURIComponent("Anuj Budhwar")}&am=${AMOUNT}&cu=INR&tn=${note}`;
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);document.getElementById("msg").textContent=msg;}catch(e){prompt("Copy this:",t);}}
+document.getElementById("copyUpi").onclick=()=>copyText(UPI,"UPI ID copied.");
+function details(){
+ const v=id=>document.getElementById(id).value.trim();
+ return `MILO payment confirmation\nOrder ID: ${order}\nAmount paid: ₹1,499\nName: ${v("name")}\nMILO sign-in email: ${v("email")}\nUPI reference / UTR: ${v("utr")}\nPayer name: ${v("payer")||v("name")}\n\nI have attached my payment screenshot. Please verify and send my MILO access key + download.`;
+}
+document.getElementById("copyDetails").onclick=()=>{
+ if(!document.getElementById("confirmForm").reportValidity())return;
+ copyText(details(),"Confirmation details copied. Email them with your screenshot to desreinstudios@gmail.com.");};
+document.getElementById("confirmForm").onsubmit=e=>{
+ e.preventDefault();
+ const subject=encodeURIComponent("MILO payment confirmation — "+order);
+ location.href=`mailto:desreinstudios@gmail.com?subject=${subject}&body=${encodeURIComponent(details())}`;
+ document.getElementById("msg").textContent="Your email app should open now. Attach the payment screenshot, then send.";};
+</script></div></body></html>
