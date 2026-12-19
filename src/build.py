@@ -33,7 +33,7 @@ def ico(name):
     }[name]
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % p
 
-NAV = [("Home", "", "index"), ("Apps & Games", "apps/", "apps"), ("Books", "books/", "books"), ("Music", "music/", "music"),
+NAV = [("Home", "", "index"), ("MILO", "milo/", "milo"), ("Apps & Games", "apps/", "apps"), ("Books", "books/", "books"), ("Music", "music/", "music"),
        ("Research", "research/", "research"), ("About", "about/", "about"), ("Anuj Budhwar", "anuj-budhwar/", "anuj-budhwar"), ("Contact", "contact/", "contact")]
 
 def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head="", jsonld="", exact_title=False, og_type="website"):
@@ -588,8 +588,8 @@ def notfound():
 def static_files():
     # assets
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
-    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico"))
-    pages = ["", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
+    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico")); [shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True) for d in ("milo", "privacy") if os.path.isdir(os.path.join(SRC, d))]
+    pages = ["", "milo/", "privacy/", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
     def sm_entry(p):
         img = ""
         if p == "anuj-budhwar/":
