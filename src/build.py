@@ -166,6 +166,16 @@ def home():
  <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="milo/pay/">Get MILO — ₹1,499</a><a class="btn" href="milo/">See every feature in depth</a><a class="btn" href="downloads/MILO-2.1.1.zip" download>⬇ Android app v2.1.1</a><a class="btn" href="milo/#mobile">Mobile app</a><a class="btn" href="milo/#setup">Guided setup</a></div>
 </div></section>
 
+<section id="clone"><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow">New · Android app</span><h2>Desrein <em>Clone</em> v1.1.0 — run multiple accounts.</h2></div><p>Separate copies of your apps, each in its own space, with a Private Vault, Calculator Disguise, per-clone privacy and home screen shortcuts.</p></div>
+ <div class="grid g3">
+  <div class="card"><img src="clone/assets/icon.svg" alt="Desrein Clone app icon" width="96" height="96" loading="lazy" style="border-radius:22px;border:1px solid var(--line)"><h3 style="margin-top:14px">Multiple accounts</h3><p>Clone messengers, social apps and games and sign in to a different account in each clone. Pin any clone to your home screen.</p></div>
+  <div class="card"><h3>Private &amp; disguised</h3><p>Private Vault for photos and videos, App Lock with PIN or biometrics, Calculator Disguise, and per-clone Device ID and notification privacy.</p></div>
+  <div class="card"><h3>Free to download · Pro from ₹49</h3><p>Direct edition with 2 free clones and Pro license keys (Monthly ₹49, Yearly ₹299, Lifetime ₹499), or the 100% free ad-supported edition. Android 64-bit.</p></div>
+ </div>
+ <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="clone/#download">⬇ Download Desrein Clone</a><a class="btn" href="clone/#pricing">Pro plans</a><a class="btn" href="clone/privacy/">Privacy policy</a></div>
+</div></section>
+
 <section><div class="wrap">
  <div class="sec-head"><div><span class="eyebrow">What the studio makes</span><h2>Four disciplines, <em>one brand.</em></h2></div><p>Desrein Studios works across software, games, publishing and music, from Jaipur, India.</p></div>
  <div class="grid g4">
@@ -271,6 +281,15 @@ def apps():
 <div data-group class="lab-strip" style="margin-bottom:70px">
  <div class="sec-head"><div><span class="eyebrow">In the lab</span><h2 style="font-size:clamp(30px,4vw,44px)">Prototypes</h2></div><p>Early, playable or clickable work still being shaped.</p></div>
  <div class="grid g2 lab-grid">{"".join(app_card(a, compact=True) for a in proto)}</div>
+</div>
+
+<div id="clone" style="margin-bottom:70px">
+ <div class="sec-head"><div><span class="eyebrow">Direct download</span><h2 style="font-size:clamp(30px,4vw,44px)">Desrein Clone</h2></div><p>Android app cloner for multiple accounts, v1.1.0. Available as a direct APK from this site.</p></div>
+ <div class="grid g2">
+  <div class="card"><div class="app-top" style="display:flex;gap:16px;align-items:center"><img src="../clone/assets/icon.svg" alt="" width="64" height="64" style="border-radius:16px"><div><h3>Desrein Clone v1.1.0</h3><div class="sub">Multiple accounts · Private Vault · Calculator Disguise · Home screen shortcuts</div></div></div>
+  <p style="margin-top:14px">Run separate copies of your apps, each with its own space, name and logo. Free to download; Pro unlocks unlimited clones and per-clone privacy tools.</p>
+  <div class="btn-row" style="justify-content:flex-start"><a class="btn primary" href="../clone/#download">Download APK</a><a class="btn" href="../clone/#pricing">Pro plans</a><a class="btn" href="../clone/privacy/">Privacy policy</a></div></div>
+ </div>
 </div>
 
 <div id="legal" class="{rv()}"><div class="sec-head"><div><span class="eyebrow">Legal &amp; privacy</span><h2 style="font-size:clamp(30px,4vw,44px)">Policies for every app</h2></div><p>Privacy policies, terms and account-deletion pages for titles in testing.</p></div>
@@ -598,8 +617,8 @@ def notfound():
 def static_files():
     # assets
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
-    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico")); [shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True) for d in ("milo", "privacy", "downloads") if os.path.isdir(os.path.join(SRC, d))]
-    pages = ["", "milo/", "milo/pay/", "privacy/", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
+    shutil.copy(os.path.join(SRC, "assets/img/favicon.ico"), os.path.join(OUT, "favicon.ico")); [shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True) for d in ("milo", "privacy", "downloads", "clone") if os.path.isdir(os.path.join(SRC, d))]
+    pages = ["", "milo/", "milo/pay/", "privacy/", "clone/", "clone/privacy/", "apps/", "books/", "music/", "research/", "about/", "anuj-budhwar/", "contact/"]
     def sm_entry(p):
         img = ""
         if p == "anuj-budhwar/":
