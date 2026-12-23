@@ -161,9 +161,9 @@ def home():
  <div class="grid g3">
   <div class="card"><img src="milo/assets/milo-head.webp" alt="MILO robot assistant" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">Real voice, hands &amp; eyes</h3><p>“Hey Milo” wake word with patient 5-second listening, one pinned inbuilt voice, offline hearing, mouse/keyboard control, screen seeing and vision clicking on your command.</p></div>
   <div class="card"><img src="milo/assets/milo-mobile-app.webp" alt="MILO mobile app design preview — Home Chat, Live Remote, Task Queue" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">Mobile app v2.1.1 included</h3><p>Home Chat, Live Remote, Task Queue and Take Over Laptop in adaptive Sharp 1080p — pinch zoom, black-area touchpad, portrait/landscape. Same email on phone and laptop, no QR, no same Wi-Fi. App design preview; coming to Play Store.</p></div>
-  <div class="card"><img src="milo/assets/milo-laptop.jpg" alt="MILO running on a Windows laptop — real screenshot" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">₹1,499 one-time · no monthly fee</h3><p>Launch price (regular ₹2,499). Personal access key for your email + one laptop, free mobile app, guided 2-minute setup. You bring your own AI key. Asks before spending, deleting or touching secret folders.</p></div>
+  <div class="card"><img src="milo/assets/milo-laptop.jpg" alt="MILO running on a Windows laptop — real screenshot" loading="lazy" style="width:100%;border-radius:14px"><h3 style="margin-top:14px">₹499 one-time · no monthly fee</h3><p>Launch offer 80% OFF — save ₹2,000 (regular ₹2,499). Personal access key for your email + one laptop, free mobile app, guided 2-minute setup. You bring your own AI key. Asks before spending, deleting or touching secret folders.</p></div>
  </div>
- <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="milo/pay/">Get MILO — ₹1,499</a><a class="btn" href="milo/">See every feature in depth</a><a class="btn" href="downloads/MILO-2.1.1.zip" download>⬇ Android app v2.1.1</a><a class="btn" href="milo/#mobile">Mobile app</a><a class="btn" href="milo/#setup">Guided setup</a></div>
+ <div class="btn-row" style="margin-top:22px"><a class="btn primary" href="milo/pay/">Get MILO — ₹499</a><a class="btn" href="milo/">See every feature in depth</a><a class="btn" href="downloads/MILO-2.1.1.zip" download>⬇ Android app v2.1.1</a><a class="btn" href="milo/#mobile">Mobile app</a><a class="btn" href="milo/#setup">Guided setup</a></div>
 </div></section>
 
 <section id="clone"><div class="wrap">
@@ -225,8 +225,8 @@ def home():
        "url": SITE_URL + "/", "publisher": {"@id": SITE_URL + "/#organization"}, "inLanguage": "en"},
     ]}
     ld = '<script type="application/ld+json">%s</script>' % _json.dumps(ld, ensure_ascii=False)
-    write("index.html", page("index", "Desrein Studios — Apps, Games, Books & Music by Anuj Budhwar",
-        "Desrein Studios is the independent brand of Anuj Budhwar, based in Jaipur, India. The studio builds clinical and utility apps, games, dark fantasy books and original music.", body, 0, og_img=PROFILE_OG, jsonld=ld))
+    write("index.html", page("index", "Desrein Studios — MILO Voice AI for Windows, Apps, Books & Music by Anuj Budhwar",
+        "Desrein Studios by Anuj Budhwar: MILO, a voice AI assistant for Windows with phone laptop takeover, plus apps, games, books and music from Jaipur, India.", body, 0, og_img=PROFILE_OG, jsonld=ld))
 
 def track_card(t, P):
     f = os.path.basename(t["coverFile"]).replace(".jpg", ".webp")
@@ -623,8 +623,8 @@ def static_files():
         img = ""
         if p == "anuj-budhwar/":
             img = "<image:image><image:loc>%s/%s</image:loc><image:title>Anuj Budhwar</image:title><image:caption>Anuj Budhwar, Pharm.D, app developer, author and music artist</image:caption></image:image>" % (SITE_URL, HEADSHOT)
-        elif p == "":
-            img = "<image:image><image:loc>%s/%s</image:loc><image:title>Anuj Budhwar \u2013 Desrein Studios</image:title></image:image>" % (SITE_URL, PROFILE_OG)
+        elif p in ("", "milo/"):
+            img = ("<image:image><image:loc>%s/milo/assets/milo-head.webp</image:loc><image:title>MILO voice AI assistant for Windows</image:title></image:image>" % SITE_URL) if p == "milo/" else ("<image:image><image:loc>%s/%s</image:loc><image:title>Anuj Budhwar \u2013 Desrein Studios</image:title></image:image>" % (SITE_URL, PROFILE_OG))
         return "<url><loc>%s/%s</loc><lastmod>%s</lastmod>%s</url>" % (SITE_URL, p, TODAY, img)
     urls = "".join(sm_entry(p) for p in pages)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">%s</urlset>\n' % urls)
