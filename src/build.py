@@ -44,7 +44,7 @@ def page(key, title, desc, body, depth=0, og_img="assets/img/og.jpg", extra_head
     full_title = title if (key == "index" or exact_title) else title + " · Desrein Studios"
     return f'''<!doctype html>
 <html lang="en" class="no-js">
-<head>
+<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-58T73CNF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title>
